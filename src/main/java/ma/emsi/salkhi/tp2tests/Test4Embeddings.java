@@ -2,7 +2,7 @@ package ma.emsi.salkhi.tp2tests;
 
 import dev.langchain4j.data.embedding.Embedding;
 import dev.langchain4j.model.embedding.EmbeddingModel;
-import dev.langchain4j.model.embedding.onnx.bgesmallenv15.BgeSmallEnV15EmbeddingModel;
+// import dev.langchain4j.model.embedding.onnx.bgesmallenv15.BgeSmallEnV15EmbeddingModel;
 import dev.langchain4j.model.google.genai.GoogleGenAiEmbeddingModel;
 import dev.langchain4j.model.output.Response;
 import dev.langchain4j.store.embedding.CosineSimilarity;
@@ -20,19 +20,20 @@ public class Test4Embeddings {
                 {"Ou est la gare ?", "Comment aller a la gare ?"}
         };
 
-        System.out.println("Modele integre BgeSmallEnV15");
-        EmbeddingModel integre = new BgeSmallEnV15EmbeddingModel();
-        for (String[] couple : couples) {
-            String phrase1 = couple[0];
-            String phrase2 = couple[1];
-            Response<Embedding> reponse1 = integre.embed(phrase1);
-            Response<Embedding> reponse2 = integre.embed(phrase2);
-            Embedding emb1 = reponse1.content();
-            Embedding emb2 = reponse2.content();
-            double similarite = CosineSimilarity.between(emb1, emb2);
-            System.out.println(phrase1 + " / " + phrase2);
-            System.out.println("Similarité cosinus : " + similarite);
-        }
+        // Modèle intégré BgeSmallEnV15EmbeddingModel.
+        // Dépendance mise en commentaire pour le test 5 (conflit avec easy-rag).
+        // EmbeddingModel integre = new BgeSmallEnV15EmbeddingModel();
+        // for (String[] couple : couples) {
+        //     String phrase1 = couple[0];
+        //     String phrase2 = couple[1];
+        //     Response<Embedding> reponse1 = integre.embed(phrase1);
+        //     Response<Embedding> reponse2 = integre.embed(phrase2);
+        //     Embedding emb1 = reponse1.content();
+        //     Embedding emb2 = reponse2.content();
+        //     double similarite = CosineSimilarity.between(emb1, emb2);
+        //     System.out.println(phrase1 + " / " + phrase2);
+        //     System.out.println("Similarité cosinus : " + similarite);
+        // }
 
         System.out.println("Modele Google gemini-embedding-001");
         String cle = System.getenv("GEMINI_KEY");
